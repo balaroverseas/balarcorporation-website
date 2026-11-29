@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jute Sacks from India | Balar Corporation</title>
+<meta name="description" content="Jute sacking and hessian bags from India for mid-size buyers: orders of 500 to 2,500 bags, made to your size, weight and print.">
+<link rel="canonical" href="https://balarcorporation.com/jute-sacks/">
+<meta property="og:title" content="Jute Sacks from India | Balar Corporation">
+<meta property="og:description" content="Jute sacking and hessian bags in orders of 500 to 2,500 bags.">
+<meta property="og:image" content="https://balarcorporation.com/assets/brand/balar-logo-sky.png">
+<link rel="icon" href="/assets/brand/favicon-48.png?v=3" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/favicon-192.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#050B12;--navy:#0F2536;--navy2:#1B3A52;--sky:#9CC6E0;--sky2:#CFE2F0;--red:#E4002B;--paper:#F1F3F4;--corn:#F2C14E;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#fff;font:16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.loading{overflow:hidden;height:100vh}
+a{color:inherit;text-decoration:none}
+canvas{display:block}
+
+/* loader: map in the middle, origin list under the logo, destinations under the count */
+#loader{position:fixed;inset:0;z-index:100;background:var(--ink);overflow:hidden;cursor:pointer;display:grid;grid-template-columns:1fr minmax(280px,606px) 1fr;align-items:center;gap:24px;padding:0 2.4vw}
+#ld-map{width:100%;aspect-ratio:2/1;opacity:0}
+.ld-col{position:relative}
+.ld-rise{position:absolute;left:0;bottom:50%;margin-bottom:28px;opacity:0;white-space:nowrap}
+.ld-col.r .ld-rise{left:auto;right:0}
+.ld-logo{display:block;height:46px;width:auto}
+.ld-prog{display:flex;align-items:center;gap:9px;font:800 14px var(--sans);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.ld-ic{width:15px;height:15px;border-radius:50%;border:2px dotted #fff}
+.ld-win{overflow:hidden;height:171px}
+.ld-list{list-style:none;font:700 10px/19px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(156,198,224,.6)}
+.ld-list li{height:19px;white-space:nowrap;opacity:0}
+.ld-col.r .ld-list{text-align:right}
+.ld-bar{position:absolute;left:2.4vw;right:2.4vw;bottom:28px;height:1px;background:rgba(156,198,224,.18)}
+.ld-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--red))}
+@media(max-width:759px){
+  #loader{display:block;padding:0}
+  #ld-map{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+  .ld-col{position:absolute;left:5vw;top:15vh;width:44vw}
+  .ld-col.r{left:auto;right:5vw;top:70vh}
+  .ld-win{height:calc(9 * 15px)}
+  .ld-list{font-size:9.5px;line-height:15px}.ld-list li{height:15px}
+  .ld-rise{margin-bottom:18px}
+  .ld-logo{height:34px}.ld-prog{font-size:13px}
+  .ld-bar{display:none}
+}
+
+/* header + ticker */
+.ticker{position:fixed;left:0;right:0;top:0;height:30px;z-index:40;overflow:hidden;border-bottom:1px solid rgba(156,198,224,.16);background:rgba(5,11,18,.7);backdrop-filter:blur(8px)}
+.ticker div{display:flex;width:max-content;animation:tick 38s linear infinite;font:700 10.5px/30px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sky2)}
+.ticker span{padding:0 26px;white-space:nowrap}
+.ticker span::after{content:"◆";color:var(--red);margin-left:52px;font-size:8px}
+@keyframes tick{to{transform:translateX(-50%)}}
+header{position:fixed;left:0;right:0;top:30px;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px 4vw;transition:.35s}
+header.solid{background:rgba(8,20,32,.82);backdrop-filter:blur(14px);padding-block:10px;border-bottom:1px solid rgba(156,198,224,.14)}
+header img{height:46px;width:auto}
+nav{display:flex;gap:34px;align-items:center;font:700 11.5px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+nav a:not(.btn){position:relative;opacity:.85}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--sky);transform:scaleX(0);transform-origin:left;transition:.35s}
+nav a:not(.btn):hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:16px 28px;border-radius:2px;position:relative;overflow:hidden;transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover::after{left:130%}
+.btn.red{background:var(--red);box-shadow:0 12px 30px rgba(228,0,43,.35)}
+.btn.line{border:1px solid rgba(207,226,240,.45)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(900px 700px at 76% 50%,#17344D 0%,var(--ink) 70%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:absolute;left:4vw;top:50%;transform:translateY(-44%);max-width:640px;z-index:2}
+.kicker{display:flex;align-items:center;gap:14px;font:700 11px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--sky)}
+.kicker::before{content:"";width:40px;height:1px;background:var(--red)}
+h1{font:600 clamp(46px,6.6vw,100px)/.98 var(--serif);letter-spacing:-.015em;margin:22px 0 24px}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .w b{display:inline-block;font-weight:inherit;transform:translateY(110%);transition:transform 1s cubic-bezier(.19,1,.22,1)}
+h1 em{color:var(--sky)}
+.go h1 .w b{transform:none}
+.fade{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}
+.go .fade{opacity:1;transform:none}
+.hero p{max-width:500px;color:#C6D6E3;font-size:17px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;font:700 10px var(--sans);letter-spacing:.4em;text-transform:uppercase;color:var(--sky);text-align:center}
+.scroll-cue i{display:block;width:1px;height:44px;margin:10px auto 0;background:linear-gradient(var(--sky),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* scroll journey */
+.journey{position:relative;height:620vh;background:var(--ink)}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;transition:background .5s}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%}
+.big-no{position:absolute;right:3vw;bottom:-3vw;font:700 28vw/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(156,198,224,.12);pointer-events:none;user-select:none}
+.panel{position:absolute;left:4vw;top:50%;width:min(430px,38vw);transform:translateY(-50%);z-index:2}
+.step{position:absolute;left:0;right:0;top:0;transform:translateY(calc(-50% + 40px));opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s,transform .18s;pointer-events:none}
+.step.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .45s .2s,visibility 0s .2s,transform .7s cubic-bezier(.19,1,.22,1) .2s}
+.step h2{font:600 clamp(38px,4.6vw,68px)/1.02 var(--serif);margin:14px 0 16px}
+.step h2 em{color:var(--sky)}
+.step p{color:#C6D6E3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid rgba(156,198,224,.4);padding:7px 13px;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky2)}
+.rail{position:absolute;right:3vw;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:14px}
+.rail button{width:10px;height:10px;border-radius:50%;border:1px solid var(--sky);background:transparent;cursor:pointer;transition:.3s;padding:0}
+.rail button.on{background:var(--red);border-color:var(--red);height:30px;border-radius:6px}
+.jbar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--sky),var(--red));z-index:3}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s,transform .9s cubic-bezier(.19,1,.22,1)}
+.rv.in{opacity:1;transform:none}
+/* cursor + whatsapp */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--sky);border-radius:50%;pointer-events:none;z-index:90;transition:width .25s,height .25s,margin .25s,background .25s;opacity:0}
+.cur.big{width:62px;height:62px;margin:-31px 0 0 -31px;background:rgba(156,198,224,.16)}
+.wa{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.wa::before,.wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2.8s ease-out infinite}
+.wa::after{animation-delay:1.4s}
+.wa{transition:transform .3s}.wa:hover{transform:scale(1.08)}
+.wa svg{width:32px;height:32px;fill:#fff}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+
+@media(max-width:900px){
+  nav a:not(.btn){display:none}
+  nav .btn{padding:11px 14px;font-size:10.5px}
+  header img{height:34px}
+  .hero-copy{top:auto;bottom:92px;transform:none;right:4vw}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,18,0) 25%,rgba(5,11,18,.82) 58%,var(--ink) 100%);z-index:1;pointer-events:none}
+  h1{font-size:clamp(42px,12.5vw,66px);margin:14px 0}
+  .hero p{font-size:15px}
+  .hero .cta{margin-top:20px}.hero .btn{padding:14px 20px}
+  .scroll-cue{display:none}
+  .panel{top:96px;width:auto;right:12vw;transform:none}
+  .step{transform:translateY(28px)}.step.on{transform:none}
+  .step h2{font-size:clamp(30px,9vw,46px);margin:8px 0 8px}
+  .step p{font-size:14px}
+  .chips{margin-top:12px}.chips span{font-size:10px;padding:5px 9px}
+  .rail{right:12px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){border-left:0;padding-left:0}
+  .end{padding:90px 20px 100px}
+  .cur{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker div,.scroll-cue i,.wa::before,.wa::after{animation:none}
+  .cur{display:none}
+}
+</style>
+<link rel="stylesheet" href="/css/sections.css?v=27">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="/js/jute-mount.js?v=10"></script>
+<script type="module" src="/js/jute-shots.js?v=4"></script>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+<header id="hd">
+  <a href="/"><img src="/assets/logo.png" alt="Balar Corporation"></a>
+  <nav><a href="/#products">All products</a><a href="#types">Sack types</a><a href="#food">Food grade</a><a href="#export">How we export</a><div class="lang notranslate" translate="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CC6E0" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="site-lang" aria-label="Website language"><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="vi">Tiếng Việt</option><option value="zh-CN">简体中文</option></select></div><a class="btn red" href="#quote">Request a quote</a></nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="jute-stage" data-jute="hero" role="img" aria-label="Jute sack with a bundle of folded jute sacks"></div>
+  <span class="illu">Illustration</span>
+  <div class="hero-copy">
+    <div class="kicker fade">Jute sacks from India</div>
+    <h1 id="h1">Natural fibre, <em>packed for trade.</em></h1>
+    <p class="fade" style="transition-delay:.55s">Jute sacking and hessian bags from Indian suppliers, for mid-size buyers. Order from 500 to 2,500 bags. Food grade on request.</p>
+    <div class="cta fade" style="transition-delay:.75s"><a class="btn red" href="#quote">Request a quote</a><a class="btn line" href="#types">Sack types</a></div>
+  </div>
+  <div class="scroll-cue fade" style="transition-delay:1.2s">Scroll<i></i></div>
+</section>
+
+<section class="sx sx-paper" id="types">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker">Sack types</div><h2>Two weaves, <em>made to your order.</em></h2></div>
+      <p>Tell us what goes inside. We confirm size, weight and weave in the quote.</p>
+    </div>
+    <div class="sacks">
+      <article class="sk rv">
+        <div class="sw" data-sack="twill" role="img" aria-label="Filled jute sacking bag sewn at the top, with a close-up of the twill weave"><span class="illu">Illustration</span></div>
+        <div class="bd"><span class="tagline">Twill weave</span><h3>Sacking bags</h3><p>A heavy, close weave for food grains, sugar and other heavy goods.</p><a class="arrow" href="#quote">Ask for a quote</a></div>
+      </article>
+      <article class="sk rv" style="transition-delay:.1s">
+        <div class="sw" data-sack="plain" role="img" aria-label="Hessian bag tied at the neck, with a close-up of the open plain weave"><span class="illu">Illustration</span></div>
+        <div class="bd"><span class="tagline">Plain weave</span><h3>Hessian bags</h3><p>A lighter, open weave for produce and light goods that need to breathe.</p><a class="arrow" href="#quote">Ask for a quote</a></div>
+      </article>
+      <article class="sk rv" style="transition-delay:.2s">
+        <div class="sw" data-sack="print" role="img" aria-label="Flat jute sack printed with your mark, showing width and length"><span class="illu">Illustration</span></div>
+        <div class="bd"><span class="tagline">Your specification</span><h3>Size &amp; print</h3><p>Send us the size, bag weight, stripes and markings you need.</p><a class="arrow" href="#quote">Send your specification</a></div>
+      </article>
+    </div>
+    <p class="illu-note">Pictures are 3D illustrations. Your sacks are made to the specification agreed in your order.</p>
+  </div>
+</section>
+
+<section class="sx sx-white" id="food">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker">Food grade</div><h2>For food that <em>touches the sack.</em></h2></div>
+      <p>Food-grade jute sacks on request, for cocoa, coffee, nuts and other food goods.</p>
+    </div>
+    <div class="fg">
+      <article class="rv"><b>01</b><h3>Your food product</h3><p>Tell us what goes inside the sack and how long it will be stored.</p></article>
+      <article class="rv" style="transition-delay:.1s"><b>02</b><h3>Your standard</h3><p>Name the specification you buy against, such as the ECA/ECF mineral-oil specification for cocoa and coffee.</p></article>
+      <article class="rv" style="transition-delay:.2s"><b>03</b><h3>Lab report</h3><p>We state compliance only with a lab test report for your lot.</p></article>
+      <article class="rv" style="transition-delay:.3s"><b>04</b><h3>Testing cost</h3><p>Lab testing is quoted separately, so you see it before you order.</p></article>
+    </div>
+  </div>
+</section>
+
+<div class="nums">
+  <div class="wrap three rv">
+    <div><b>500</b><span class="l">Minimum order, bags</span><span class="s">Our usual orders: 500 to 2,500 bags</span></div>
+    <div><b>Jute</b><span class="l">Plant fibre</span><span class="s">Woven in India</span></div>
+    <div><b>FOB<small>/</small>CIF</b><span class="l">Price terms</span><span class="s">As agreed in your order</span></div>
+  </div>
+</div>
+
+<section class="sx sx-ink" id="why">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker">Your enquiry</div><h2>Four details for <em>a clear price.</em></h2></div>
+      <p>Send these four details and we quote for your exact sack.</p>
+    </div>
+    <div class="why4">
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h4M4 14h4M9 20v-4M14 20v-4"/></svg><h3>Size &amp; weight</h3><p>Length, width and the weight of each empty bag.</p></article>
+      <article class="rv" style="transition-delay:.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg><h3>Weave &amp; use</h3><p>Sacking or hessian, and what you will pack in it.</p></article>
+      <article class="rv" style="transition-delay:.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5V9h14v8h-2"/><path d="M7 14h10v6H7z"/></svg><h3>Printing</h3><p>Your logo, text and stripe colours, if you need them.</p></article>
+      <article class="rv" style="transition-delay:.3s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2 5H5z"/><path d="M7 15V9h10v6M12 9V4"/></svg><h3>Quantity &amp; port</h3><p>Number of bags (500 minimum) and the port where you want them.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sx sx-paper" id="export">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker">How we export</div><h2>From enquiry to your port in <em>four steps.</em></h2></div>
+      <p>Sea freight from India. Orders of this size usually travel in a shared container.</p>
+    </div>
+    <div class="exp">
+      <div class="pic rv" role="img" aria-label="Container port with cranes and a cargo ship"><span class="badge"><i></i>India → worldwide</span></div>
+      <ol class="exsteps">
+        <i class="fill" aria-hidden="true"></i>
+        <li><strong>Enquiry</strong><span>Tell us the sack type, size, quantity and destination port.</span></li>
+        <li><strong>Quotation</strong><span>FOB or CIF price for your specification.</span></li>
+        <li><strong>Make &amp; pack</strong><span>Made to your order and packed in bales for sea freight.</span></li>
+        <li><strong>Ship</strong><span>Documents sent with the bill of lading.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sx sx-white" id="quote">
+  <div class="wrap q">
+    <div class="info rv">
+      <div class="kicker">Contact</div>
+      <h2 class="h2">Request <em>a quote.</em></h2>
+      <p>Tell us what you need. We reply within one working day.</p>
+      <div class="row"><small>Email</small><a href="mailto:contact@balarcorporation.com">contact@balarcorporation.com</a></div>
+      <div class="row"><small>WhatsApp</small><a href="https://wa.me/919898977266" target="_blank" rel="noopener">+91 98989 77266</a></div>
+      <div class="row"><small>Location</small><span>Surat, Gujarat, India</span></div>
+    </div>
+    <form id="enquiry" class="rv" style="transition-delay:.12s">
+      <label class="full">Product<select id="f-product"><option>Jute sacks: sacking (twill)</option><option>Jute sacks: hessian</option><option>Jute sacks: food grade</option><option>Jute sacks: to my specification</option></select></label>
+      <label>Name<input id="f-name" required autocomplete="name"></label>
+      <label>Company<input id="f-company" autocomplete="organization"></label>
+      <label>Email<input id="f-email" type="email" required autocomplete="email"></label>
+      <label>Country<select id="f-country" required autocomplete="country-name"><option value="" selected disabled>Select your country</option><option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cabo Verde</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo (Republic)</option><option>Congo (DR)</option><option>Costa Rica</option><option>Côte d'Ivoire</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czechia</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hong Kong</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kosovo</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Macau</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Korea</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Palestine</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saint Kitts and Nevis</option><option>Saint Lucia</option><option>Saint Vincent and the Grenadines</option><option>Samoa</option><option>San Marino</option><option>Sao Tome and Principe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Timor-Leste</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option><option>Other</option></select></label>
+      <label class="full">Quantity<select id="f-qty"><option>500 bags</option><option>501 – 1,000 bags</option><option>1,001 – 2,500 bags</option><option>More than 2,500 bags</option><option>Not sure yet</option></select></label>
+      <label class="full">Message<textarea id="f-msg" rows="4" placeholder="Size, bag weight, printing, number of bags"></textarea></label>
+      <input id="f-hp" class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full btns">
+        <button class="btn wa-btn" type="submit" data-via="whatsapp">Send on WhatsApp</button>
+        <button class="btn navy" type="submit" data-via="email">Send by email</button>
+        <button class="btn ghost" type="submit" data-via="copy">Copy enquiry</button>
+      </div>
+      <p class="full hint">Send by email delivers your enquiry straight to our team, and we reply within one working day. Prefer WhatsApp? Use Send on WhatsApp.</p>
+      <p class="full hint" id="f-status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="sea" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <svg class="wv w1" viewBox="0 0 1200 40" preserveAspectRatio="none"><path fill="#12304A" d="M0 20Q75 6 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20V40H0Z"/></svg>
+    <div class="boat"><svg viewBox="0 0 190 52"><g fill="#050B12"><path d="M4 32H172L186 28L176 46H16Z"/><path d="M14 8H32V32H14ZM10 14H36V18H10ZM22 1H24V8H22Z"/><path d="M42 20H62V32H42ZM64 16H84V32H64ZM86 20H106V32H86ZM108 14H128V32H108ZM130 19H150V32H130Z"/></g><g fill="#FFD594"><path d="M17 11h3v2h-3zM23 11h3v2h-3zM17 21h3v2h-3zM27 21h3v2h-3z"/></g><circle cx="23" cy="2" r="1.6" fill="#fff"/><circle cx="168" cy="29" r="1.6" fill="#ff5a5a"/></svg></div>
+    <svg class="wv w2" viewBox="0 0 1200 40" preserveAspectRatio="none"><path fill="#0A1D30" d="M0 18Q50 4 100 18T200 18T300 18T400 18T500 18T600 18T700 18T800 18T900 18T1000 18T1100 18T1200 18V40H0Z"/></svg>
+    <svg class="wv w3" viewBox="0 0 1200 40" preserveAspectRatio="none"><path fill="#050B12" d="M0 24Q100 8 200 24T400 24T600 24T800 24T1000 24T1200 24V40H0Z"/></svg>
+  </div>
+  <div class="in-pad">
+    <div class="wrap">
+      <div class="cta-band rv">
+        <div><h2>Ready to place your <em>first order?</em></h2><p>Orders from 500 bags. Tell us the sack type, size and quantity. Reply within one working day.</p></div>
+        <div class="btns"><a class="btn red" href="https://wa.me/919898977266" target="_blank" rel="noopener">WhatsApp us</a><a class="btn line" href="mailto:contact@balarcorporation.com">Email us</a><a class="btn line" href="/#products">All products</a></div>
+      </div>
+      <div class="cols">
+        <div><img src="/assets/logo.png" alt="Balar Corporation"><p>Merchant exporter from Surat, Gujarat, India.</p><div class="tags"><span>IEC registered</span><span>FOB / CIF</span></div></div>
+        <div><h4>Explore</h4><ul><li><a href="/">Company home</a></li><li><a href="#types">Sack types</a></li><li><a href="#export">How we export</a></li><li><a href="#quote">Contact</a></li></ul></div>
+        <div><h4>Products</h4><ul><li><a href="/animal-bedding/">Animal bedding</a></li><li><a href="/jute-sacks/">Jute sacks</a></li><li><a href="#quote">Request a quote</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><small>Email</small><a href="mailto:contact@balarcorporation.com">contact@balarcorporation.com</a></li><li><small>WhatsApp</small><a href="https://wa.me/919898977266" target="_blank" rel="noopener">+91 98989 77266</a></li><li><small>Location</small>Surat, Gujarat, India</li><li><small>IEC</small>DBMPB3389B</li></ul></div>
+      </div>
+    </div>
+    <div class="mark" aria-hidden="true"><canvas></canvas></div>
+    <div class="wrap base">
+      <span>© <span id="yr">2026</span> Balar Corporation. All rights reserved.</span>
+      <a class="up notranslate" translate="no" href="#top" aria-label="Back to top">
+        <svg class="up-ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="upPath" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs><text><textPath href="#upPath" textLength="244">&#160;BACK TO TOP&#160;&#160;•&#160;&#160;BACK TO TOP&#160;&#160;•&#160;</textPath></text></svg>
+        <span class="up-core" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="translate(.5 0)" fill="currentColor"/></svg></span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<div class="cur" id="cur"></div>
+<a class="wa" href="https://wa.me/919898977266" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 015.3 16C5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 01-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script src="/js/jute-page.js?v=3"></script>
+<div id="gt-el" style="display:none" aria-hidden="true"></div>
+<div class="lang-note notranslate" id="lang-note" translate="no" hidden><span>Machine-translated. English is the original.</span><button type="button" id="lang-orig">English</button></div>
+<script src="/js/lang.js?v=1" defer></script>
+<script src="/js/sections.js?v=30" defer></script>
+<script src="/js/footdots.js?v=2" defer></script>
+</body>
+</html>

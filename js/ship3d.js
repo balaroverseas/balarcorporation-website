@@ -198,7 +198,7 @@ stack.frustumCulled = false; ship.add(stack);
     t.needsUpdate = true;
   };
   const im = new Image(); const redraw = () => paint(im.complete && im.naturalWidth ? im : null);
-  paint(null); im.onload = redraw; im.src = 'assets/logo.png'; document.fonts && document.fonts.ready.then(redraw);
+  paint(null); im.onload = redraw; im.src = '/assets/logo.png'; document.fonts && document.fonts.ready.then(redraw);
   const mat = std(0xffffff, 0.15, 0.5, { map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.28, transparent: true, depthWrite: false });
   [1, -1].forEach((side) => { add(new THREE.PlaneGeometry(LW, LH), mat, -0.9, 0.79, side * 2.414).rotation.y = side > 0 ? 0 : Math.PI; });
 }

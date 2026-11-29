@@ -95,18 +95,24 @@ function paintSack(logo) {
   text('BALAR', 0.65, 128, 800, '#0f2a42');
   text('C O R P O R A T I O N', 0.62, 50, 800, '#c60025');
   c.fillStyle = '#c60025'; c.fillRect(cx - w * 0.46, Y(0.598), w * 0.92, 12);
-  text('CORN COB GRIT', 0.537, 100, 800, '#0f2a42');
-  text('ANIMAL BEDDING', 0.487, 66, 800, '#0f2a42');
-  c.strokeStyle = '#0f2a42'; c.lineWidth = 9; c.strokeRect(cx - w * 0.34, Y(0.435), w * 0.68, TH * 0.15);
-  text('25 KG', 0.345, 168, 800, '#0f2a42');
-  text('NET WEIGHT', 0.303, 52, 800, '#0f2a42');
-  text('MADE IN INDIA', 0.232, 62, 800, '#0f2a42');
+  if (window.COMPANY) {
+    text('MADE IN INDIA', 0.505, 100, 800, '#0f2a42');
+    c.strokeStyle = '#0f2a42'; c.lineWidth = 9; c.strokeRect(cx - w * 0.34, Y(0.435), w * 0.68, TH * 0.15);
+    text('EXPORT', 0.345, 140, 800, '#0f2a42');
+  } else {
+    text('CORN COB GRIT', 0.537, 100, 800, '#0f2a42');
+    text('ANIMAL BEDDING', 0.487, 66, 800, '#0f2a42');
+    c.strokeStyle = '#0f2a42'; c.lineWidth = 9; c.strokeRect(cx - w * 0.34, Y(0.435), w * 0.68, TH * 0.15);
+    text('25 KG', 0.345, 168, 800, '#0f2a42');
+    text('NET WEIGHT', 0.303, 52, 800, '#0f2a42');
+    text('MADE IN INDIA', 0.232, 62, 800, '#0f2a42');
+  }
   text('balarcorporation.com', 0.19, 54, 800, '#c60025');
   c.globalCompositeOperation = 'source-over';
   sackTex.needsUpdate = true;
 }
 paintSack(null);
-{ const im = new Image(); im.onload = () => paintSack(im); im.src = 'assets/logo-dark.png'; document.fonts && document.fonts.ready.then(() => paintSack(im.complete && im.naturalWidth ? im : null)); }
+{ const im = new Image(); im.onload = () => paintSack(im); im.src = '/assets/logo-dark.png'; document.fonts && document.fonts.ready.then(() => paintSack(im.complete && im.naturalWidth ? im : null)); }
 
 // ---------- the sack: a surface that changes as it fills and is sealed
 const NU = 150, NV = 96, EXP = 2 / 3.1;
@@ -186,9 +192,9 @@ add(new THREE.TorusGeometry(0.21, 0.03, 12, 48), paint, V(0, 1.62, 0), spout).ro
 add(new THREE.CylinderGeometry(0.42, 0.21, 0.32, 40, 1, true), new THREE.MeshStandardMaterial({ color: 0xdfe7ee, metalness: 0.85, roughness: 0.36, side: THREE.DoubleSide }), V(0, 2.02, 0), spout);
 
 function chunk() { let g = new THREE.IcosahedronGeometry(1, 1); g.deleteAttribute('uv'); g.deleteAttribute('normal'); g = mergeVertices(g); const p = g.attributes.position, q = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i).multiplyScalar(0.7 + rnd() * 0.6); p.setXYZ(i, q.x, q.y * 0.82, q.z); } g.computeVertexNormals(); return g; }
-const grit = new THREE.MeshStandardMaterial({ roughness: 0.82, flatShading: true, emissive: 0x2a1600, emissiveIntensity: 0.35, envMapIntensity: 0.4 });
+const grit = new THREE.MeshStandardMaterial({ roughness: 0.82, flatShading: true, emissive: 0x2a1600, emissiveIntensity: window.COMPANY ? 0.05 : 0.35, envMapIntensity: 0.4 });
 const col = new THREE.Color(), dummy = new THREE.Object3D();
-const cloud = (n) => { const m = new THREE.InstancedMesh(chunk(), grit, n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; for (let i = 0; i < n; i++) { col.setHSL(0.104 + (rnd() - 0.5) * 0.028, 0.76 + rnd() * 0.2, 0.45 + rnd() * 0.2, THREE.SRGBColorSpace); m.setColorAt(i, col); } world.add(m); return m; };
+const cloud = (n) => { const m = new THREE.InstancedMesh(chunk(), grit, n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; for (let i = 0; i < n; i++) { col.setHSL(0.104 + (rnd() - 0.5) * 0.028, window.COMPANY ? 0.2 : 0.76 + rnd() * 0.2, (window.COMPANY ? 0.62 : 0.45) + rnd() * 0.2, THREE.SRGBColorSpace); m.setColorAt(i, col); } world.add(m); return m; };
 const phone = innerWidth < 900;
 const STREAM = phone ? 200 : 320, TOP = phone ? 380 : 560, SPILL = 130;
 const stream = cloud(STREAM), pile = cloud(TOP), spill = cloud(SPILL);

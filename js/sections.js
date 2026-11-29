@@ -17,7 +17,8 @@
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = (id) => $(id).value.trim();
-    const text = `Enquiry from balarcorporation website\nName: ${v('f-name')}\nCompany: ${v('f-company')}\nEmail: ${v('f-email')}\nCountry: ${v('f-country')}\nGrade: ${v('f-grade')}\nQuantity: ${v('f-qty')}\nMessage: ${v('f-msg')}`;
+    const kind = $('f-grade') ? 'f-grade' : 'f-product', label = $('f-grade') ? 'Grade' : 'Product';
+    const text = `Enquiry from balarcorporation website\nName: ${v('f-name')}\nCompany: ${v('f-company')}\nEmail: ${v('f-email')}\nCountry: ${v('f-country')}\n${label}: ${v(kind)}\nQuantity: ${v('f-qty')}\nMessage: ${v('f-msg')}`;
     const st = $('f-status');
     const say = (m) => { st.hidden = false; st.textContent = m; };
     if (via === 'whatsapp') { window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); return; }
@@ -33,10 +34,10 @@
     }
     if ($('f-hp').value) return;
     if (DEMO) { say('Demo only: nothing was sent. On the live website this enquiry goes to ' + EMAIL + '.'); return; }
-    const mailto = () => { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Corn cob grit enquiry – ' + v('f-company')) + '&body=' + encodeURIComponent(text); };
+    const mailto = () => { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Website enquiry – ' + v('f-company')) + '&body=' + encodeURIComponent(text); };
     say('Sending your enquiry…');
-    const payload = { name: v('f-name'), company: v('f-company'), email: v('f-email'), country: v('f-country'), grade: v('f-grade'), quantity: v('f-qty'), message: v('f-msg'),
-      _subject: 'Website enquiry: ' + v('f-grade') + ' – ' + v('f-company') + ' (' + v('f-country') + ')', _replyto: v('f-email'), _template: 'table', _captcha: 'false' };
+    const payload = { name: v('f-name'), company: v('f-company'), email: v('f-email'), country: v('f-country'), [label.toLowerCase()]: v(kind), quantity: v('f-qty'), message: v('f-msg'),
+      _subject: 'Website enquiry: ' + v(kind) + ' – ' + v('f-company') + ' (' + v('f-country') + ')', _replyto: v('f-email'), _template: 'table', _captcha: 'false' };
     fetch('https://formsubmit.co/ajax/' + FORM_ID, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
       .then((r) => r.json())
       .then((j) => { if (j && (j.success === true || j.success === 'true')) { say('Thank you. Your enquiry has been sent. We reply within one working day.'); form.reset(); } else throw new Error('not sent'); })
