@@ -201,7 +201,7 @@ const doors = [1, -1].map((s) => {
 const bagTex = tex(canvas(512, 320, (c, w, h) => {
   c.fillStyle = '#ddd7c6'; c.fillRect(0, 0, w, h);
   for (let y = 0; y < h; y += 6) for (let x = (y / 6 % 2) * 4; x < w; x += 8) { c.fillStyle = `rgba(120,108,80,${0.1 + rnd() * 0.14})`; c.fillRect(x, y, 4, 4); }
-  c.textAlign = 'center'; c.fillStyle = '#0f2a42'; c.font = '800 92px Arial'; c.fillText('BALAR', w / 2, h * 0.43); c.fillStyle = '#c60025'; c.fillRect(w * 0.22, h * 0.51, w * 0.56, 8); c.fillStyle = '#0f2a42'; c.font = '800 54px Arial'; c.fillText(window.COMPANY ? 'INDIA' : '25 KG', w / 2, h * 0.74);
+  c.textAlign = 'center'; c.fillStyle = '#0f2a42'; c.font = '800 92px Arial'; c.fillText('BALAR', w / 2, h * 0.43); c.fillStyle = '#c60025'; c.fillRect(w * 0.22, h * 0.51, w * 0.56, 8); c.fillStyle = '#0f2a42'; c.font = '800 54px Arial'; c.fillText(window.COMPANY ? 'INDIA' : '1200 KG', w / 2, h * 0.74);
 }));
 const bagMat = std(0xffffff, 0, 0.62, { map: bagTex, envMapIntensity: 0.4 });
 const woodMat = std(0xb58a52, 0, 0.85, { envMapIntensity: 0.3 });

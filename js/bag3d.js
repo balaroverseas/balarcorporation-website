@@ -53,7 +53,7 @@ const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 0.37), new THREE.Mes
 let shownKg = -1;
 function drawKg(kg) {
   const v = Math.round(kg * 10); if (v === shownKg) return; shownKg = v;
-  const c = lcd.getContext('2d'), done = v >= 250;
+  const c = lcd.getContext('2d'), done = v >= 12000;
   c.fillStyle = '#04140c'; c.fillRect(0, 0, 512, 256);
   c.fillStyle = 'rgba(120,255,180,.5)'; c.font = '700 34px Manrope,Arial'; c.textAlign = 'left'; c.fillText('NET WEIGHT', 28, 52);
   c.textAlign = 'right'; c.fillStyle = done ? '#8dffc0' : '#5ff0a4'; c.font = '800 138px Manrope,Arial'; c.fillText((v / 10).toFixed(1), 396, 196);
@@ -103,7 +103,7 @@ function paintSack(logo) {
     text('CORN COB GRIT', 0.537, 100, 800, '#0f2a42');
     text('ANIMAL BEDDING', 0.487, 66, 800, '#0f2a42');
     c.strokeStyle = '#0f2a42'; c.lineWidth = 9; c.strokeRect(cx - w * 0.34, Y(0.435), w * 0.68, TH * 0.15);
-    text('25 KG', 0.345, 168, 800, '#0f2a42');
+    text('1200 KG', 0.345, 132, 800, '#0f2a42');
     text('NET WEIGHT', 0.303, 52, 800, '#0f2a42');
     text('MADE IN INDIA', 0.232, 62, 800, '#0f2a42');
   }
@@ -220,7 +220,7 @@ window.bag3d = {
     const f = seg(p, 0.532, 0.612), close = smooth(seg(p, 0.616, 0.636)), sew = seg(p, 0.636, 0.656), turn = smooth(seg(p, 0.652, 0.668)), leave = smooth(seg(p, 0.666, 0.702));
     const key2 = f.toFixed(4) + close.toFixed(4);
     if (key2 !== last) { last = key2; shape(f, close); }
-    drawKg(25 * f);
+    drawKg(1200 * f);
     sack.rotation.y = lerp(-0.2, -0.2, 0) + turn * 0.52;
     world.position.x = -leave * 3.2;
     spout.position.y = smooth(seg(p, 0.613, 0.632)) * 1.5; spout.visible = p < 0.64;
