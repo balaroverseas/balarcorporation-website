@@ -220,9 +220,24 @@ h1 em{color:var(--sky)}
         <div class="ph" data-jute="card" role="img" aria-label="Jute sack with a bundle of folded jute sacks"><span class="illu">Illustration</span></div>
         <div class="bd"><span class="tagline">Natural fibre packing</span><h3>Jute sacks</h3><p>Sacking and hessian bags in orders of 500 to 2,500 bags, made to your size, weight and print. Food grade on request.</p><span class="arrow">See product</span></div>
       </a>
+      <a class="prod rv" href="#quote" style="transition-delay:.24s">
+        <div class="ph wood" role="img" aria-label="Wood shavings held in two hands"><i style="background-image:url(/assets/wood-shavings.jpg)"></i><span class="illu">Representative image</span></div>
+        <div class="bd"><span class="tagline">Globally sourced</span><h3>Pine wood shavings</h3><p>Pine wood shavings for horse bedding. Full container loads, sourced through our international supply partners. Shipment schedule confirmed with each order. Country of origin stated in every quotation. Specifications and packing on request.</p><span class="arrow">Request a quote</span></div>
+      </a>
     </div>
   </div>
 </section>
+
+<style>
+.prods{grid-template-columns:1fr 1fr 1fr}.prod .ph .illu{left:10px;bottom:10px}
+@media(max-width:1100px){.prods{grid-template-columns:1fr 1fr}}@media(max-width:900px){.prods{grid-template-columns:1fr}}
+.prod .ph.wood>i{animation:woodzoom 9s ease-in-out infinite alternate}
+@keyframes woodzoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.ph.wood .fl{position:absolute;top:-24px;width:14px;height:9px;background:#EBCB98;border:1px solid #B98D52;border-radius:60% 40% 70% 30%;pointer-events:none;animation:woodfall linear infinite}
+@keyframes woodfall{to{transform:translate(var(--dx),360px) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.ph.wood>i{animation:none}.ph.wood .fl{display:none}}
+</style>
+<script>(function(){var b=document.querySelector('.ph.wood');if(!b)return;for(var i=0;i<26;i++){var f=document.createElement('span'),d=3+Math.random()*3;f.className='fl';f.style.cssText='left:'+(Math.random()*100)+'%;--dx:'+(Math.random()*60-30)+'px;animation-duration:'+d+'s;animation-delay:'+(-Math.random()*d)+'s;scale:'+(.5+Math.random()*.9);b.appendChild(f)}})()</script>
 
 <section class="sx sx-ink" id="why">
   <div class="wrap">
@@ -269,7 +284,7 @@ h1 em{color:var(--sky)}
       <div class="row"><small>Location</small><span>Surat, Gujarat, India</span></div>
     </div>
     <form id="enquiry" class="rv" style="transition-delay:.12s">
-      <label class="full">Product<select id="f-product"><option>Animal bedding (corn cob grit)</option><option>Jute sacks</option><option>Another product</option></select></label>
+      <label class="full">Product<select id="f-product"><option>Animal bedding (corn cob grit)</option><option>Jute sacks</option><option>Pine wood shavings (horse bedding)</option><option>Another product</option></select></label>
       <label>Name<input id="f-name" required autocomplete="name"></label>
       <label>Company<input id="f-company" autocomplete="organization"></label>
       <label>Email<input id="f-email" type="email" required autocomplete="email"></label>
