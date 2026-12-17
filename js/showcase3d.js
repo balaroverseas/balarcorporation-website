@@ -63,24 +63,58 @@ const bedding = new THREE.Group(); table.add(bedding);
 const next = new THREE.Group(); table.add(next);
 { const jute = buildJute(maxAniso); jute.position.y = -0.44; next.add(jute); }
 
-const items = [bedding, next];
-const R = 1.5, STEP = 2.05;
+// product 3: a pressed bale of wood shavings with a heap of curls
+const wood = new THREE.Group(); table.add(wood);
+{
+  const film = std(0xf1ead9, 0, 0.38);
+  const printed = std(0xffffff, 0, 0.38, { map: tex(canvas(640, 520, (c, w, h) => { c.fillStyle = '#f1ead9'; c.fillRect(0, 0, w, h); c.textAlign = 'center'; c.fillStyle = '#0f2a42'; c.font = '800 92px Arial'; c.fillText('BALAR', w / 2, 120); c.fillStyle = '#c60025'; c.font = '800 34px Arial'; c.fillText('C O R P O R A T I O N', w / 2, 170); c.fillRect(80, 205, w - 160, 9); c.fillStyle = '#0f2a42'; c.font = '800 62px Arial'; c.fillText('PINE WOOD', w / 2, 305); c.fillText('SHAVINGS', w / 2, 375); c.font = '800 34px Arial'; c.fillText('HORSE BEDDING', w / 2, 450); })) });
+  const bale = add(new RoundedBoxGeometry(1.3, 1.05, 0.75, 6, 0.14), [film, film, film, film, printed, film], 0, 0.09, -0.1, wood); bale.rotation.y = -0.08;
+  const curl = new THREE.TorusGeometry(1, 0.34, 4, 10, Math.PI * 1.5); curl.scale(1, 1, 1.9);
+  const N = 420, heap = new THREE.InstancedMesh(curl, std(0xffffff, 0, 0.8, { flatShading: true, side: THREE.DoubleSide }), N), d = new THREE.Object3D(), col = new THREE.Color();
+  for (let i = 0; i < N; i++) {
+    const a = rnd() * TAU, r = Math.sqrt(rnd()) * 0.6, s = 0.03 + rnd() * 0.035;
+    d.position.set(0.62 + Math.cos(a) * r, -0.44 + s * 0.6 + Math.max(0, 1 - r / 0.6) * 0.3 * rnd(), 0.42 + Math.sin(a) * r * 0.7); d.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); d.scale.setScalar(s); d.updateMatrix(); heap.setMatrixAt(i, d.matrix);
+    col.setHSL(0.095 + (rnd() - 0.5) * 0.02, 0.55, 0.66 + rnd() * 0.18, THREE.SRGBColorSpace); heap.setColorAt(i, col);
+  }
+  heap.castShadow = heap.receiveShadow = true; wood.add(heap);
+}
+
+const items = [bedding, next, wood];
+const R = 1.5, STEP = TAU / 3;
 items.forEach((g, i) => { const a = i * STEP; g.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); });
 
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 8), new THREE.ShadowMaterial({ opacity: 0.4 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = -1.16; floor.receiveShadow = true; scene.add(floor);
 
+// the same bale on its own, for the packing step
+const soloScene = new THREE.Scene(); soloScene.environment = scene.environment;
+soloScene.add(new THREE.HemisphereLight(0xaec8ee, 0x241a10, 0.55));
+const soloKey = new THREE.DirectionalLight(0xfff0d8, 2.4); soloKey.position.set(3.5, 5, 4); soloScene.add(soloKey);
+const soloRim = new THREE.DirectionalLight(0x8fc2ff, 2.1); soloRim.position.set(-4, 2.5, -3); soloScene.add(soloRim);
+const solo = wood.clone(); solo.position.set(0, 0, 0); solo.scale.setScalar(1); soloScene.add(solo);
+const soloCam = new THREE.PerspectiveCamera(24, 1, 0.1, 60), SOLO = V(0.25, 0.05, 0.1);
+soloCam.position.set(0.25, 2.6, 7.6); soloCam.lookAt(SOLO);
+
 let W0 = 0, H0 = 0, front = 0;
+const size = (W, H) => { if (W === W0 && H === H0) return; W0 = W; H0 = H; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.setSize(W, H, false); };
 window.showcase3d = {
   ready: true,
   canvas: renderer.domElement,
   front: () => front,
+  packed({ W, H, cx, cy, bw, bh, t }) {
+    size(W, H);
+    solo.rotation.y = -0.3 + Math.sin(t * 0.5) * 0.09;
+    const perPx = Math.max(2.1 / bw, 1.55 / bh);
+    soloCam.aspect = W / H;
+    soloCam.fov = 2 * Math.atan((H * perPx / 2) / soloCam.position.distanceTo(SOLO)) * 180 / Math.PI;
+    soloCam.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H);
+    renderer.render(soloScene, soloCam);
+  },
   render({ W, H, cx, cy, bw, bh, p, t }) {
-    const d = Math.min(devicePixelRatio || 1, 1.5);
-    if (W !== W0 || H !== H0) { W0 = W; H0 = H; renderer.setPixelRatio(d); renderer.setSize(W, H, false); }
-    // hold the first product, turn, hold the second
-    const turn = smooth((p - 0.38) / 0.3), angle = -turn * STEP + Math.sin(t * 0.5) * 0.07 * (turn < 0.01 || turn > 0.99 ? 1 : 0.2);
-    front = turn > 0.5 ? 1 : 0;
+    size(W, H);
+    // hold each product in turn
+    const turn = smooth((p - 0.22) / 0.2) + smooth((p - 0.6) / 0.2), still = Math.abs(turn - Math.round(turn)) < 0.01, angle = -turn * STEP + Math.sin(t * 0.5) * 0.07 * (still ? 1 : 0.2);
+    front = Math.round(turn);
     table.rotation.y = angle;
     // each product faces the viewer wherever the stand has carried it
     items.forEach((g, i) => { g.rotation.y = -angle + Math.sin(t * 0.6 + i * 2) * 0.12 - 0.1; g.position.y = (front === i ? 0.05 + Math.sin(t * 1.6) * 0.025 : -0.08); g.scale.setScalar(front === i ? 1.08 : 0.76); });
