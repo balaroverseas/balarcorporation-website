@@ -149,7 +149,7 @@ h1 em{color:var(--sky)}
 <link rel="stylesheet" href="/css/sections.css?v=27">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script>window.COMPANY=true;if(['#grades','#buyers','#private'].includes(location.hash))location.replace('/animal-bedding/'+location.hash)</script>
-<script type="module" src="/js/showcase3d.js?v=12"></script>
+<script type="module" src="/js/showcase3d.js?v=15"></script>
 <script type="module" src="/js/bag3d.js?v=31"></script>
 <script type="module" src="/js/truck3d.js?v=31"></script>
 <script type="module" src="/js/ship3d.js?v=31"></script>
@@ -192,9 +192,9 @@ h1 em{color:var(--sky)}
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="big-no" id="bigno">01</div>
     <div class="panel">
-      <div class="step on"><div class="kicker">01 · Products</div><h2>What we <em>export.</em></h2><p>Choose a product to see its detail, packing and quote form.</p><div class="picks"><a class="pick" href="/animal-bedding/">Animal bedding</a><a class="pick" href="#products">Wood shavings</a></div></div>
+      <div class="step on"><div class="kicker">01 · Products</div><h2>What we <em>export.</em></h2><p>Choose a product to see its detail, packing and quote form.</p><div class="picks"><a class="pick" href="/animal-bedding/">Animal bedding</a><a class="pick" href="#products">Wood shavings</a><a class="pick" href="/broiler-bedding/">Broiler bedding</a></div></div>
       <div class="step"><div class="kicker">02 · Sourcing</div><h2>Sourced for <em>your order.</em></h2><p>Corn cob grit comes from Indian suppliers, wood shavings from our international supply partners.</p><div class="chips"><span>Merchant exporter</span><span>Your specification</span></div></div>
-      <div class="step"><div class="kicker">03 · Packing</div><h2>Packed for <em>the journey.</em></h2><p>Animal bedding is filled into bags and stitched shut. Wood shavings packing is confirmed with each order.</p><div class="chips"><span>Filled bags</span><span>Packed bales</span></div></div>
+      <div class="step"><div class="kicker">03 · Packing</div><h2>Packed for <em>the journey.</em></h2><p>Animal bedding is filled into bags and stitched shut. Broiler bedding goes in jumbo bags or PE bags. Wood shavings packing is confirmed with each order.</p><div class="chips"><span>Filled bags</span><span>Packed bales</span><span>Jumbo bags</span></div></div>
       <div class="step"><div class="kicker">04 · Loading</div><h2>Loaded by the <em>container.</em></h2><p>Full 20 ft and 40 ft containers, or a shared container for smaller orders. Export paperwork prepared for your shipment.</p><div class="chips"><span>Full or shared</span><span>FOB / CIF</span></div></div>
       <div class="step"><div class="kicker">05 · Shipping</div><h2>On the water, <em>to your port.</em></h2><p>Shipped by sea. Tell us your port and quantity, and we reply within one working day.</p><div class="chips"><span>Origin in quotation</span><span>Sea freight</span></div></div>
     </div>
@@ -218,20 +218,20 @@ h1 em{color:var(--sky)}
         <div class="ph wood" role="img" aria-label="Wood shavings held in two hands"><i style="background-image:url(/assets/wood-shavings.jpg)"></i><span class="illu">Representative image</span></div>
         <div class="bd"><span class="tagline">Globally sourced</span><h3>Pine wood shavings</h3><p>Pine wood shavings for horse bedding. Full container loads, sourced through our international supply partners. Shipment schedule confirmed with each order. Country of origin stated in every quotation. Specifications and packing on request.</p><span class="arrow">Request a quote</span></div>
       </a>
+      <a class="prod rv" href="/broiler-bedding/" style="transition-delay:.36s">
+        <div class="ph bbp" role="img" aria-label="Bag and heap of wood shavings for broiler bedding in a poultry house"><i style="background-image:url(/assets/broiler-bedding.jpg)"></i><span class="illu">Representative image</span></div>
+        <div class="bd"><span class="tagline">Chicken bedding</span><h3>Broiler bedding</h3><p>Dust-free wood shavings for broiler houses. High absorbency, a thin 1 cm layer, jumbo bags or PE bags, 24 tons per 40 ft HC. Country of origin stated in every quotation.</p><span class="arrow">See product</span></div>
+      </a>
     </div>
   </div>
 </section>
 
 <style>
-.prods{grid-template-columns:1fr 1fr}.prod .ph .illu{left:10px;bottom:10px}
+.prods{grid-template-columns:repeat(3,1fr)}.prod .ph .illu{left:10px;bottom:10px}
 @media(max-width:1100px){.prods{grid-template-columns:1fr 1fr}}@media(max-width:900px){.prods{grid-template-columns:1fr}}
-.prod .ph.wood>i{animation:woodzoom 9s ease-in-out infinite alternate}
-@keyframes woodzoom{from{transform:scale(1)}to{transform:scale(1.12)}}
-.ph.wood .fl{position:absolute;top:-24px;width:14px;height:9px;background:#EBCB98;border:1px solid #B98D52;border-radius:60% 40% 70% 30%;pointer-events:none;animation:woodfall linear infinite}
-@keyframes woodfall{to{transform:translate(var(--dx),360px) rotate(540deg)}}
-@media(prefers-reduced-motion:reduce){.ph.wood>i{animation:none}.ph.wood .fl{display:none}}
+.prods .prod .ph:not(.bbm){height:auto;aspect-ratio:3/2;max-height:420px}
+.prod .ph.bbm{flex-direction:column;gap:14px;text-align:center}.bbm-t{position:relative;z-index:1;font:600 clamp(40px,4.2vw,62px)/.98 var(--serif);color:#fff}.bbm-t em{color:var(--sky)}.bbm-s{position:relative;z-index:1;font:800 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sky2)}
 </style>
-<script>(function(){var b=document.querySelector('.ph.wood');if(!b)return;for(var i=0;i<26;i++){var f=document.createElement('span'),d=3+Math.random()*3;f.className='fl';f.style.cssText='left:'+(Math.random()*100)+'%;--dx:'+(Math.random()*60-30)+'px;animation-duration:'+d+'s;animation-delay:'+(-Math.random()*d)+'s;scale:'+(.5+Math.random()*.9);b.appendChild(f)}})()</script>
 
 <section class="sx sx-ink" id="why">
   <div class="wrap">
@@ -278,7 +278,7 @@ h1 em{color:var(--sky)}
       <div class="row"><small>Location</small><span>Surat, Gujarat, India</span></div>
     </div>
     <form id="enquiry" class="rv" style="transition-delay:.12s">
-      <label class="full">Product<select id="f-product"><option>Animal bedding (corn cob grit)</option><option>Pine wood shavings (horse bedding)</option><option>Another product</option></select></label>
+      <label class="full">Product<select id="f-product"><option>Animal bedding (corn cob grit)</option><option>Pine wood shavings (horse bedding)</option><option>Wood shavings (broiler bedding)</option><option>Another product</option></select></label>
       <label>Name<input id="f-name" required autocomplete="name"></label>
       <label>Company<input id="f-company" autocomplete="organization"></label>
       <label>Email<input id="f-email" type="email" required autocomplete="email"></label>
@@ -315,7 +315,7 @@ h1 em{color:var(--sky)}
       <div class="cols">
         <div><img src="/assets/logo.png" alt="Balar Corporation"><p>Merchant exporter from Surat, Gujarat, India.</p><div class="tags"><span>IEC registered</span><span>FOB / CIF</span></div></div>
         <div><h4>Explore</h4><ul><li><a href="#journey">How we work</a></li><li><a href="#why">Why Balar</a></li><li><a href="#export">How we export</a></li><li><a href="#quote">Contact</a></li></ul></div>
-        <div><h4>Products</h4><ul><li><a href="/animal-bedding/">Animal bedding</a></li><li><a href="/#products">Wood shavings</a></li><li><a href="#quote">Request a quote</a></li></ul></div>
+        <div><h4>Products</h4><ul><li><a href="/animal-bedding/">Animal bedding</a></li><li><a href="/#products">Wood shavings</a></li><li><a href="/broiler-bedding/">Broiler bedding</a></li><li><a href="#quote">Request a quote</a></li></ul></div>
         <div><h4>Contact</h4><ul><li><small>Email</small><a href="mailto:contact@balarcorporation.com">contact@balarcorporation.com</a></li><li><small>WhatsApp</small><a href="https://wa.me/919898977266" target="_blank" rel="noopener">+91 98989 77266</a></li><li><small>Location</small>Surat, Gujarat, India</li><li><small>IEC</small>DBMPB3389B</li></ul></div>
       </div>
     </div>
@@ -361,7 +361,7 @@ const DEST=[["Dubai",55.27,25.2],["Jeddah",39.2,21.5],["Rotterdam",4.48,51.92],[
 })();
 
 /* ticker */
-{const items=["Merchant exporter from India","Full or shared containers","Pine wood shavings","FOB / CIF","IEC registered","Shipped by sea","Replies within one working day"];const one=items.map(t=>"<span>"+t+"</span>").join("");$("tk").innerHTML=one+one}
+{const items=["Merchant exporter from India","Full or shared containers","Pine wood shavings","Broiler bedding shavings","FOB / CIF","IEC registered","Shipped by sea","Replies within one working day"];const one=items.map(t=>"<span>"+t+"</span>").join("");$("tk").innerHTML=one+one}
 
 /* ===== hero globe ===== */
 const gcv=$("globe"); let G=fit(gcv); let heroOn=true; let px=0,py=0;
@@ -401,7 +401,7 @@ function drawGlobe(t){
 /* ===== company journey: products, sourcing, packing, loading, shipping ===== */
 const scv=$("scene"); let S=fit(scv);
 const layer=document.createElement("canvas");
-const PRODUCTS=[{name:"Animal bedding",sub:"Corn cob grit",url:"/animal-bedding/"},{name:"Wood shavings",sub:"Horse bedding",url:"#products"}];
+const PRODUCTS=[{name:"Animal bedding",sub:"Corn cob grit",url:"/animal-bedding/"},{name:"Wood shavings",sub:"Horse bedding",url:"#products"},{name:"Broiler bedding",sub:"Wood shavings for poultry",url:"/broiler-bedding/"}];
 
 /* dots of the Indian subcontinent, for the sourcing step */
 let indiaDots=[];
@@ -453,13 +453,15 @@ function scene(p,t){
   const bg=window.bag3d, a3=ease(seg(p,.385,.425))*(1-ease(seg(p,.578,.615)));
   if(bg&&a3>0){bg.render({W,H,cx:mob?W*.31:W*.545,cy:mob?H*.665:H*.55,bw:mob?W*.56:W*.4,bh:mob?H*.42:H*.72,p:lerp(.512,.664,seg(p,.40,.595)),t});c.save();c.globalAlpha=a3;c.drawImage(bg.canvas,0,0,W,H);c.restore()}
   const q3=ease(seg(p,.415,.475));
+  if(sc&&sc.packed&&a3*q3>0){sc.packed({W,H,cx:(mob?W*.68:W*.842)+(1-q3)*W*.16,cy:mob?H*.85:H*.785,bw:mob?W*.42:W*.22,bh:mob?H*.12:H*.22,t});c.save();c.globalAlpha=a3*q3;c.drawImage(sc.canvas,0,0,W,H);c.restore();
+    sc.packed({W,H,cx:(mob?W*.68:W*.842)+(1-q3)*W*.16,cy:mob?H*.615:H*.44,bw:mob?W*.42:W*.22,bh:mob?H*.14:H*.24,t,which:"broiler"});c.save();c.globalAlpha=a3*q3;c.drawImage(sc.canvas,0,0,W,H);c.restore()}
   if(a3*q3>0){c.save();c.globalAlpha=a3*q3;
     /* which product travels how */
     const tag=(x,y,name,how)=>{c.font="800 "+(mob?9:11)+"px Manrope,Arial";const tw=Math.max(c.measureText(name).width,c.measureText(how).width)+(mob?16:28),th=mob?34:44;c.fillStyle="rgba(5,11,18,.88)";c.fillRect(x-tw/2,y,tw,th);c.fillStyle="#E4002B";c.fillRect(x-tw/2,y,3,th);c.textAlign="center";c.fillStyle="#9CC6E0";c.fillText(name,x+1,y+(mob?14:18));c.fillStyle="#fff";c.fillText(how,x+1,y+(mob?27:35))};
     tag(mob?W*.31:W*.545,H*(mob?.855:.89),"ANIMAL BEDDING","FILLED BAGS");
-    tag(mob?W*.64:W*.842,mob?H*.915:H*.89,"WOOD SHAVINGS","PACKED BALES");
+    tag(mob?W*.648:W*.815,mob?H*.915:H*.89,"WOOD SHAVINGS","PACKED BALES");
+    tag(mob?W*.643:W*.815,mob?H*.725:H*.585,"BROILER BEDDING","JUMBO OR PE BAGS");
     c.restore()}
-  if(sc&&sc.packed&&a3*q3>0){sc.packed({W,H,cx:(mob?W*.68:W*.842)+(1-q3)*W*.16,cy:mob?H*.85:H*.785,bw:mob?W*.42:W*.22,bh:mob?H*.12:H*.22,t});c.save();c.globalAlpha=a3*q3;c.drawImage(sc.canvas,0,0,W,H);c.restore()}
   /* 4: loading */
   const tk=window.truck3d, a4=ease(seg(p,.585,.622))*(1-ease(seg(p,.79,.822)));
   if(tk&&a4>0){tk.render({W,H,cx:mob?W*.5:W*.665,cy:mob?H*.71:H*.56,bw:mob?W*.98:W*.6,bh:mob?H*.46:H*.72,p:lerp(.69,.822,seg(p,.60,.805)),t});c.save();c.globalAlpha=a4;c.drawImage(tk.canvas,0,0,W,H);c.restore()}

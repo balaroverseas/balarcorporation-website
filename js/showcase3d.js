@@ -74,8 +74,27 @@ const wood = new THREE.Group(); table.add(wood);
   heap.castShadow = heap.receiveShadow = true; wood.add(heap);
 }
 
-const items = [bedding, wood];
-const R = 1.5, STEP = 2.05;
+// product 3: a jumbo bag of broiler bedding with a heap of fine shavings
+const broiler = new THREE.Group(); table.add(broiler);
+{
+  const weave = (c, w, h) => { c.fillStyle = '#eceae2'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 6) for (let x = (y / 6 % 2) * 4; x < w; x += 8) { c.fillStyle = `rgba(120,115,98,${0.08 + rnd() * 0.12})`; c.fillRect(x, y, 4, 4); } };
+  const plain = std(0xffffff, 0, 0.7, { map: tex(canvas(256, 256, weave)) });
+  const printed = std(0xffffff, 0, 0.7, { map: tex(canvas(640, 640, (c, w, h) => { weave(c, w, h); c.textAlign = 'center'; c.fillStyle = '#0f2a42'; c.font = '800 96px Arial'; c.fillText('BALAR', w / 2, 140); c.fillStyle = '#c60025'; c.font = '800 34px Arial'; c.fillText('C O R P O R A T I O N', w / 2, 190); c.fillRect(80, 225, w - 160, 9); c.fillStyle = '#0f2a42'; c.font = '800 66px Arial'; c.fillText('BROILER', w / 2, 340); c.fillText('BEDDING', w / 2, 415); c.font = '800 34px Arial'; c.fillText('WOOD SHAVINGS', w / 2, 480); c.font = '800 44px Arial'; c.fillText('600 KG', w / 2, 570); })) });
+  const bag = add(new RoundedBoxGeometry(1.05, 1.1, 0.8, 6, 0.1), [plain, plain, plain, plain, printed, plain], 0, 0.11, -0.1, broiler); bag.rotation.y = -0.08;
+  const strap = std(0x0f2a42, 0, 0.6);
+  [[-0.4, -0.3], [0.4, -0.3], [-0.4, 0.1], [0.4, 0.1]].forEach(([x, z]) => { const l = add(new THREE.TorusGeometry(0.13, 0.025, 8, 20, Math.PI), strap, x, 0.66, z - 0.1, broiler); l.rotation.z = 0; });
+  const flake = new THREE.TorusGeometry(1, 0.3, 4, 8, Math.PI * 1.4); flake.scale(1, 1, 1.6);
+  const N = 520, heap = new THREE.InstancedMesh(flake, std(0xffffff, 0, 0.85, { flatShading: true, side: THREE.DoubleSide }), N), d = new THREE.Object3D(), col = new THREE.Color();
+  for (let i = 0; i < N; i++) {
+    const a = rnd() * TAU, r = Math.sqrt(rnd()) * 0.6, s = 0.018 + rnd() * 0.022;
+    d.position.set(0.66 + Math.cos(a) * r, -0.44 + s * 0.6 + Math.max(0, 1 - r / 0.6) * 0.28 * rnd(), 0.44 + Math.sin(a) * r * 0.7); d.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); d.scale.setScalar(s); d.updateMatrix(); heap.setMatrixAt(i, d.matrix);
+    col.setHSL(0.11 + (rnd() - 0.5) * 0.025, 0.5, 0.72 + rnd() * 0.16, THREE.SRGBColorSpace); heap.setColorAt(i, col);
+  }
+  heap.castShadow = heap.receiveShadow = true; broiler.add(heap);
+}
+
+const items = [bedding, wood, broiler];
+const R = 1.5, STEP = TAU / 3;
 items.forEach((g, i) => { const a = i * STEP; g.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); });
 
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 8), new THREE.ShadowMaterial({ opacity: 0.4 }));
@@ -86,7 +105,8 @@ const soloScene = new THREE.Scene(); soloScene.environment = scene.environment;
 soloScene.add(new THREE.HemisphereLight(0xaec8ee, 0x241a10, 0.55));
 const soloKey = new THREE.DirectionalLight(0xfff0d8, 2.4); soloKey.position.set(3.5, 5, 4); soloScene.add(soloKey);
 const soloRim = new THREE.DirectionalLight(0x8fc2ff, 2.1); soloRim.position.set(-4, 2.5, -3); soloScene.add(soloRim);
-const solo = wood.clone(); solo.position.set(0, 0, 0); solo.scale.setScalar(1); soloScene.add(solo);
+const soloW = wood.clone(), soloB = broiler.clone(); [soloW, soloB].forEach((g) => { g.position.set(0, 0, 0); g.scale.setScalar(1); soloScene.add(g); });
+let solo = soloW;
 const soloCam = new THREE.PerspectiveCamera(24, 1, 0.1, 60), SOLO = V(0.25, 0.05, 0.1);
 soloCam.position.set(0.25, 2.6, 7.6); soloCam.lookAt(SOLO);
 
@@ -96,8 +116,9 @@ window.showcase3d = {
   ready: true,
   canvas: renderer.domElement,
   front: () => front,
-  packed({ W, H, cx, cy, bw, bh, t }) {
+  packed({ W, H, cx, cy, bw, bh, t, which }) {
     size(W, H);
+    solo = which === 'broiler' ? soloB : soloW; soloW.visible = solo === soloW; soloB.visible = solo === soloB;
     solo.rotation.y = -0.3 + Math.sin(t * 0.5) * 0.09;
     const perPx = Math.max(2.1 / bw, 1.55 / bh);
     soloCam.aspect = W / H;
@@ -108,7 +129,7 @@ window.showcase3d = {
   render({ W, H, cx, cy, bw, bh, p, t }) {
     size(W, H);
     // hold each product in turn
-    const turn = smooth((p - 0.38) / 0.3), still = Math.abs(turn - Math.round(turn)) < 0.01, angle = -turn * STEP + Math.sin(t * 0.5) * 0.07 * (still ? 1 : 0.2);
+    const turn = smooth((p - 0.22) / 0.2) + smooth((p - 0.6) / 0.2), still = Math.abs(turn - Math.round(turn)) < 0.01, angle = -turn * STEP + Math.sin(t * 0.5) * 0.07 * (still ? 1 : 0.2);
     front = Math.round(turn);
     table.rotation.y = angle;
     // each product faces the viewer wherever the stand has carried it
