@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { buildJute } from './jute3d.js?v=10';
 
 let seed = 77; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const clamp = (v) => Math.max(0, Math.min(1, v));
@@ -58,7 +59,11 @@ const bedding = new THREE.Group(); table.add(bedding);
   heap.castShadow = heap.receiveShadow = true; bedding.add(heap);
 }
 
-// product 2: a pressed bale of wood shavings with a heap of curls
+// product 2: jute sacks
+const next = new THREE.Group(); table.add(next);
+{ const jute = buildJute(maxAniso); jute.position.y = -0.44; next.add(jute); }
+
+// product 3: a pressed bale of wood shavings with a heap of curls
 const wood = new THREE.Group(); table.add(wood);
 {
   const film = std(0xf1ead9, 0, 0.38);
@@ -93,8 +98,8 @@ const broiler = new THREE.Group(); table.add(broiler);
   heap.castShadow = heap.receiveShadow = true; broiler.add(heap);
 }
 
-const items = [bedding, wood, broiler];
-const R = 1.5, STEP = TAU / 3;
+const items = [bedding, next, wood, broiler];
+const R = 1.5, STEP = TAU / 4;
 items.forEach((g, i) => { const a = i * STEP; g.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); });
 
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 8), new THREE.ShadowMaterial({ opacity: 0.4 }));
@@ -129,7 +134,7 @@ window.showcase3d = {
   render({ W, H, cx, cy, bw, bh, p, t }) {
     size(W, H);
     // hold each product in turn
-    const turn = smooth((p - 0.22) / 0.2) + smooth((p - 0.6) / 0.2), still = Math.abs(turn - Math.round(turn)) < 0.01, angle = -turn * STEP + Math.sin(t * 0.5) * 0.07 * (still ? 1 : 0.2);
+    const turn = smooth((p - 0.12) / 0.16) + smooth((p - 0.42) / 0.16) + smooth((p - 0.72) / 0.16), still = Math.abs(turn - Math.round(turn)) < 0.01, angle = -turn * STEP + Math.sin(t * 0.5) * 0.07 * (still ? 1 : 0.2);
     front = Math.round(turn);
     table.rotation.y = angle;
     // each product faces the viewer wherever the stand has carried it
