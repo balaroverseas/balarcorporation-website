@@ -33,13 +33,30 @@ float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
 float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * noise(p); p = p * 2.03 + 17.1; a *= 0.5; } return s; }
 vec3 sky(vec3 d){
   float h = max(d.y, 0.0), s = max(dot(d, uSun), 0.0), side = max(dot(normalize(d.xz), normalize(uSun.xz)), 0.0);
-  vec3 c = mix(vec3(0.36, 0.45, 0.58), vec3(0.11, 0.22, 0.37), smoothstep(0.0, 0.085, h));
-  c = mix(c, vec3(0.022, 0.055, 0.11), smoothstep(0.07, 0.36, h));
-  c = mix(c, vec3(0.97, 0.56, 0.31), pow(side, 7.0) * (1.0 - smoothstep(0.0, 0.12, h)) * 0.88);
-  c += vec3(1.0, 0.74, 0.46) * (pow(s, 1400.0) * 1.3 + pow(s, 60.0) * 0.3);
-  float n = fbm(vec2(d.x * 7.0 - d.z * 3.0, h * 62.0));
-  vec3 cloud = mix(vec3(0.075, 0.115, 0.19), vec3(0.82, 0.42, 0.31), pow(side, 6.0));
-  c = mix(c, cloud, smoothstep(0.5, 0.78, n) * smoothstep(0.012, 0.05, h) * (1.0 - smoothstep(0.13, 0.27, h)) * 0.8);
+  // dusk gradient: warm at the horizon on the sun's side, deep blue overhead
+  vec3 c = mix(vec3(0.34, 0.41, 0.53), vec3(0.15, 0.26, 0.43), smoothstep(0.0, 0.07, h));
+  c = mix(c, vec3(0.055, 0.115, 0.23), smoothstep(0.06, 0.18, h));
+  c = mix(c, vec3(0.014, 0.036, 0.085), smoothstep(0.16, 0.5, h));
+  c = mix(c, vec3(1.0, 0.50, 0.22), pow(side, 5.0) * exp(-h * 17.0) * 0.92);
+  c = mix(c, vec3(1.0, 0.72, 0.40), pow(side, 24.0) * exp(-h * 30.0) * 0.8);
+  // high broken cloud, laid on a flat ceiling so it draws together towards the horizon
+  float cover = 0.0;
+  if (h > 0.018 && h < 0.42) {          // cloud is only worked out where there can be some
+    vec2 cp = d.xz / (h + 0.075);
+    float w = fbm(cp * 0.55 + vec2(uT * 0.004, 0.0));
+    float n = fbm(cp * vec2(0.75, 1.5) + w * 2.4) * 0.72 + fbm(cp * vec2(2.6, 4.2) - w) * 0.28;
+    cover = smoothstep(0.46, 0.74, n) * smoothstep(0.018, 0.07, h) * (1.0 - smoothstep(0.22, 0.42, h));
+    vec3 dim = mix(vec3(0.055, 0.090, 0.165), vec3(0.36, 0.17, 0.19), pow(side, 3.0));
+    vec3 glow = mix(vec3(0.24, 0.27, 0.38), vec3(1.0, 0.55, 0.30), pow(side, 3.0));
+    float edge = 1.0 - smoothstep(0.52, 0.70, n);          // thin edges catch the low sun
+    c = mix(c, mix(dim, glow, edge * 0.85 + 0.1), cover * 0.9);
+  }
+  // a low bank of cloud sitting on the horizon
+  vec2 bp = vec2(atan(d.z, d.x) * 9.0, h * 90.0);
+  float bank = smoothstep(0.012 + 0.030 * fbm(vec2(bp.x * 0.7, 3.0)), 0.004, h) * 0.75;
+  c = mix(c, mix(vec3(0.10, 0.15, 0.25), vec3(0.42, 0.20, 0.17), pow(side, 4.0)), bank * (0.7 + 0.3 * noise(bp)));
+  // the sun and its halo
+  c += vec3(1.0, 0.82, 0.55) * (smoothstep(0.99986, 0.99993, s) * 1.9 + pow(s, 900.0) * 0.55 + pow(s, 70.0) * 0.22) * (1.0 - cover * 0.75) * (1.0 - bank * 0.6);
   return c;
 }`;
 const uniforms = { uSun: { value: SUN }, uT: { value: 0 } };
@@ -72,19 +89,37 @@ const sea = new THREE.Mesh(seaGeo, new THREE.ShaderMaterial({
       w.y += waves(w.xz + vec2(uT * SPEED, 0.0)).x * k; vW = w; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0); }`,
   fragmentShader: COMMON + WAVES + `
     varying vec3 vW;
-    float chop(vec2 q){ return noise(q * 1.35 + vec2(uT * 0.35, uT * 0.2)) * 0.62 + noise(q * 3.6 - vec2(uT * 0.5, uT * 0.8)) * 0.27 + noise(q * 8.5 + uT * 0.9) * 0.11; }
+    // wind sea: trains of sharp-crested waves, each one pushing the next sideways. A train finer than a
+    // pixel is faded out, so the far water stays calm instead of turning into grain.
+    vec2 slopes(vec2 q, float px){
+      vec2 g = vec2(0.0); float f = 0.75, a = 0.17, ang = 0.65;
+      for (int i = 0; i < 11; i++) {
+        vec2 dir = vec2(cos(ang), sin(ang));
+        float ph = dot(dir, q) * f + uT * (1.25 * sqrt(f) + 0.3);
+        float crest = exp(sin(ph) - 1.0), d = crest * cos(ph);
+        g += dir * d * a * f * (1.0 - smoothstep(0.7, 2.2, px * f));
+        q -= dir * d * a * 0.9;
+        ang += (fract(float(i) * 0.618) - 0.5) * 2.6 + 0.12;
+        if (abs(ang - 0.65) > 1.5) ang = 0.65 + (ang - 0.65) * 0.25;
+        f *= 1.21; a *= 0.79;
+      }
+      return g;
+    }
     void main(){
       vec3 toEye = cameraPosition - vW; float dist = length(toEye); vec3 E = toEye / dist;
       vec2 q = vW.xz + vec2(uT * SPEED, 0.0);
-      vec2 warp = vec2(noise(q * 0.13), noise(q * 0.13 + 7.3)) * 7.0 + vec2(noise(q * 0.45 + 3.1), noise(q * 0.45 + 11.7)) * 2.2;
-      vec2 g = waves(q + warp).yz * (0.6 / (1.0 + dist * 0.016));
-      float e = 0.07, c0 = chop(q); g += vec2(chop(q + vec2(e, 0.0)) - c0, chop(q + vec2(0.0, e)) - c0) / e * (0.25 / (1.0 + dist * 0.012));
-      float s0 = noise(q * 0.5 + uT * 0.12); g += vec2(noise((q + vec2(0.25, 0.0)) * 0.5 + uT * 0.12) - s0, noise((q + vec2(0.0, 0.25)) * 0.5 + uT * 0.12) - s0) * (0.5 / (1.0 + dist * 0.008));
+      float px = length(fwidth(q)) * 0.6;
+      vec2 warp = vec2(noise(q * 0.11), noise(q * 0.11 + 7.3)) * 4.0;
+      float gust = 0.55 + 0.9 * noise(q * 0.045 + vec2(uT * 0.03, 0.0));          // patches of rough and smooth water
+      vec2 g = waves(q + warp).yz * (0.75 / (1.0 + dist * 0.006)) + slopes(q + warp, px) * gust;
       vec3 N = normalize(vec3(-g.x, 1.0, -g.y)), R = reflect(-E, N); R.y = abs(R.y);
-      float fres = 0.035 + 0.965 * pow(1.0 - max(dot(N, E), 0.0), 5.0);
-      vec3 col = mix(vec3(0.010, 0.052, 0.092), sky(R), clamp(fres * 1.1 + 0.07, 0.0, 1.0));
-      col += vec3(0.0, 0.035, 0.045) * max(waves(q).x * 6.0, 0.0);
-      col += vec3(1.0, 0.64, 0.36) * pow(max(dot(R, uSun), 0.0), 190.0) * 1.15;
+      float fres = 0.025 + 0.975 * pow(1.0 - max(dot(N, E), 0.0), 5.0);
+      float rough = smoothstep(25.0, 420.0, dist);
+      R = normalize(R + vec3(0.0, rough * 0.035, 0.0));
+      vec3 col = mix(vec3(0.004, 0.026, 0.050), sky(R), clamp(fres * 0.95 + 0.035, 0.0, 1.0));
+      col += vec3(0.0, 0.040, 0.048) * pow(clamp(dot(g, E.xz) * 2.2 + 0.25, 0.0, 1.0), 2.0) * (1.0 - rough);   // light through the wave faces
+      float glint = max(dot(R, uSun), 0.0);
+      col += vec3(1.0, 0.62, 0.32) * (pow(glint, mix(420.0, 90.0, rough)) * mix(2.6, 0.75, rough) + pow(glint, 30.0) * 0.10);
       // foam: along the hull, the two arms of the bow wave and the churned wake astern
       float x = vW.x, z = abs(vW.z);
       float hb = 2.4;
@@ -100,7 +135,7 @@ const sea = new THREE.Mesh(seaGeo, new THREE.ShaderMaterial({
       float foam = smoothstep(0.3, 1.0, f * (0.25 + 1.15 * n));
       col = mix(col, vec3(0.10, 0.27, 0.33), clamp(astern * 0.55, 0.0, 1.0));
       col = mix(col, vec3(0.78, 0.85, 0.90), foam * 0.93);
-      col = mix(col, sky(normalize(vec3(-E.x, 0.004, -E.z))), smoothstep(60.0, 520.0, dist));
+      col = mix(col, sky(normalize(vec3(-E.x, 0.004, -E.z))), smoothstep(140.0, 1250.0, dist) * 0.92);
       gl_FragColor = vec4(col, 1.0);
     }`,
 }));
