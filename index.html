@@ -153,7 +153,7 @@ h1 em{color:var(--sky)}
 <script type="module" src="/js/bale3d.js?v=1"></script>
 <script type="module" src="/js/jute-mount.js?v=10"></script>
 <script type="module" src="/js/bag3d.js?v=31"></script>
-<script type="module" src="/js/truck3d.js?v=31"></script>
+<script type="module" src="/js/truck3d.js?v=32"></script>
 <script type="module" src="/js/ship3d.js?v=31"></script>
 </head>
 <body class="loading">
@@ -457,18 +457,22 @@ function scene(p,t){
   if(a2>0)sourcing(c,W,H,mob,a2,p,t);
   /* 3: packing */
   const bg=window.bag3d, a3=ease(seg(p,.385,.425))*(1-ease(seg(p,.578,.615)));
-  if(bg&&a3>0){bg.render({W,H,cx:mob?W*.31:W*.545,cy:mob?H*.665:H*.55,bw:mob?W*.56:W*.4,bh:mob?H*.42:H*.72,p:lerp(.512,.664,seg(p,.40,.595)),t});c.save();c.globalAlpha=a3;c.drawImage(bg.canvas,0,0,W,H);c.restore()}
+  /* phones: a 2 x 2 grid below the text, one product and its label per cell, so nothing overlaps */
+  let M=null;
+  if(mob&&a3>0){const T=steps[2].querySelector(".chips").getBoundingClientRect().bottom-scv.getBoundingClientRect().top+6,rh=(H-10-T)/2,ah=rh-40;
+    M={l:W*.27,r:W*.68,ah,y1:T+ah/2,y2:T+rh+ah/2,t1:T+rh-38,t2:T+2*rh-38}}
+  if(bg&&a3>0){bg.render({W,H,cx:mob?M.l:W*.545,cy:mob?M.y1+M.ah*.08:H*.55,bw:mob?W*.4:W*.4,bh:mob?M.ah*1.05:H*.72,p:lerp(.512,.664,seg(p,.40,.595)),t});c.save();c.globalAlpha=a3;c.drawImage(bg.canvas,0,0,W,H);c.restore()}
   const bl=window.bale3d, q3=ease(seg(p,.415,.475));
-  if(sc&&sc.packed&&a3*q3>0){sc.packed({W,H,cx:(mob?W*.68:W*.842)+(1-q3)*W*.16,cy:mob?H*.85:H*.785,bw:mob?W*.42:W*.22,bh:mob?H*.12:H*.22,t});c.save();c.globalAlpha=a3*q3;c.drawImage(sc.canvas,0,0,W,H);c.restore();
-    sc.packed({W,H,cx:(mob?W*.68:W*.842)+(1-q3)*W*.16,cy:mob?H*.615:H*.44,bw:mob?W*.42:W*.22,bh:mob?H*.14:H*.24,t,which:"broiler"});c.save();c.globalAlpha=a3*q3;c.drawImage(sc.canvas,0,0,W,H);c.restore()}
-  if(bl&&a3*q3>0){bl.render({W,H,cx:(mob?W*.24:W*.675)-(1-q3)*W*.12,cy:mob?H*.6:H*.31,bw:mob?W*.36:W*.14,bh:mob?H*.12:H*.2,t});c.save();c.globalAlpha=a3*q3;c.drawImage(bl.canvas,0,0,W,H);c.restore()}
+  if(sc&&sc.packed&&a3*q3>0){sc.packed({W,H,cx:(mob?M.r:W*.842)+(1-q3)*W*.16,cy:mob?M.y2:H*.785,bw:mob?W*.42:W*.22,bh:mob?M.ah:H*.22,t});c.save();c.globalAlpha=a3*q3;c.drawImage(sc.canvas,0,0,W,H);c.restore();
+    sc.packed({W,H,cx:(mob?M.r:W*.842)+(1-q3)*W*.16,cy:mob?M.y1:H*.44,bw:mob?W*.42:W*.22,bh:mob?M.ah:H*.24,t,which:"broiler"});c.save();c.globalAlpha=a3*q3;c.drawImage(sc.canvas,0,0,W,H);c.restore()}
+  if(bl&&a3*q3>0){bl.render({W,H,cx:(mob?M.l:W*.675)-(1-q3)*W*.12,cy:mob?M.y2:H*.31,bw:mob?W*.36:W*.14,bh:mob?M.ah*.85:H*.2,t});c.save();c.globalAlpha=a3*q3;c.drawImage(bl.canvas,0,0,W,H);c.restore()}
   if(a3*q3>0){c.save();c.globalAlpha=a3*q3;
     /* which product travels how */
     const tag=(x,y,name,how)=>{c.font="800 "+(mob?9:11)+"px Manrope,Arial";const tw=Math.max(c.measureText(name).width,c.measureText(how).width)+(mob?16:28),th=mob?34:44;c.fillStyle="rgba(5,11,18,.88)";c.fillRect(x-tw/2,y,tw,th);c.fillStyle="#E4002B";c.fillRect(x-tw/2,y,3,th);c.textAlign="center";c.fillStyle="#9CC6E0";c.fillText(name,x+1,y+(mob?14:18));c.fillStyle="#fff";c.fillText(how,x+1,y+(mob?27:35))};
-    tag(mob?W*.24:W*.675,mob?H*.69:H*.435,"JUTE SACKS","PRESSED BALES");
-    tag(mob?W*.31:W*.545,H*(mob?.855:.89),"ANIMAL BEDDING","FILLED BAGS");
-    tag(mob?W*.648:W*.815,mob?H*.915:H*.89,"WOOD SHAVINGS","PACKED BALES");
-    tag(mob?W*.643:W*.815,mob?H*.725:H*.585,"BROILER BEDDING","JUMBO OR PE BAGS");
+    tag(mob?M.l:W*.675,mob?M.t2:H*.435,"JUTE SACKS","PRESSED BALES");
+    tag(mob?M.l:W*.545,mob?M.t1:H*.89,"ANIMAL BEDDING","FILLED BAGS");
+    tag(mob?M.r:W*.815,mob?M.t2:H*.89,"WOOD SHAVINGS","PACKED BALES");
+    tag(mob?M.r:W*.815,mob?M.t1:H*.585,"BROILER BEDDING","JUMBO OR PE BAGS");
     c.restore()}
   /* 4: loading */
   const tk=window.truck3d, a4=ease(seg(p,.585,.622))*(1-ease(seg(p,.79,.822)));
@@ -518,6 +522,14 @@ function loop(now){
 }
 addEventListener("resize",()=>{G=fit(gcv);S=fit(scv);read()});
 read(); requestAnimationFrame(loop);
+/* draw each 3D scene once, off screen, while the page is idle: shaders and textures are then ready,
+   so no step stalls the first time it is scrolled into */
+{const idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:1500}):f=>setTimeout(f,200);
+const jobs=[["showcase3d","render",.08],["showcase3d","packed",0],["bag3d","render",.6],["bale3d","render",0],["truck3d","render",.75],["ship3d","render",.9]];
+const warm=()=>{if(document.getElementById("loader")||document.body.classList.contains("loading"))return setTimeout(warm,600);
+  const j=jobs[0];if(!j)return;const o=window[j[0]];if(!o){if((warm.n=(warm.n||0)+1)<40)return setTimeout(warm,300);jobs.shift();return idle(warm)}
+  jobs.shift();if(!jOn){const W=S.w,H=S.h;o[j[1]]({W,H,cx:W*.5,cy:H*.6,bw:W*.6,bh:H*.5,p:j[2],t:0})}idle(warm)};
+addEventListener("load",()=>setTimeout(warm,800))}
 
 /* reveals + count up */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);

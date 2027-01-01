@@ -17,6 +17,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.02;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;          // shadows are redrawn only when the scene actually moves
 const maxAniso = renderer.capabilities.getMaxAnisotropy();
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
@@ -329,7 +330,7 @@ const ground = new THREE.Mesh(new THREE.PlaneGeometry(36, 12), new THREE.ShadowM
 ground.rotation.x = -Math.PI / 2; ground.position.set(3.6, 0.004, 0); ground.receiveShadow = true; ground.renderOrder = -1; scene.add(ground);
 
 // ---------- animation
-let W0 = 0, H0 = 0, prevT = 0, dist = 0;
+let W0 = 0, H0 = 0, prevT = 0, dist = 0, shadowP = -1, shadowW = 0;
 const look = V(0, 0, 0);
 window.truck3d = {
   ready: true,
@@ -382,6 +383,8 @@ window.truck3d = {
     camera.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H);
     const lx = lerp(1.6, 4.35, orbit), place = (l, a, e, r) => { l.position.set(lx + Math.sin(a) * Math.cos(e) * r, Math.sin(e) * r, Math.cos(a) * Math.cos(e) * r); l.target.position.set(lx, 1, 0); };
     place(key, az + 0.55, 0.82, 19); place(rim, az + 2.5, 0.42, 18);
+    // while the truck stands still the last shadow map is reused, which halves the drawing per frame
+    if (drive > 0 || Math.abs(p - shadowP) > 1e-5 || W !== shadowW) { shadowP = p; shadowW = W; renderer.shadowMap.needsUpdate = true; }
     renderer.render(scene, camera);
   },
 };
